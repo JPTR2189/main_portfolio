@@ -108,9 +108,9 @@ export const projectsEnUS: Project[] = [
       "An unusual blend of coffee, music, and technology. The game puts you in the role of a barista who must satisfy programmers' insatiable craving for coffee while balancing a tray with cups falling from a techno dance globe. All of this must be done in sync with dance steps set to a frantic, upbeat soundtrack. Keep the rhythm, balance the coffee, and enjoy the party!",
     role: "iOS Developer & Scrum Master",
     skills: [
-      "UI/UX Design",
+      "Game Development",
       "Component Architecture",
-      "Design Systems",
+      "ECS (Entity Component System)",
       "Scrum",
       "Git",
     ],

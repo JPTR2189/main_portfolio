@@ -278,6 +278,12 @@ export function LumiAssistant({ playIntro, onReveal }: { playIntro: boolean; onR
             }
             lastLabel = label;
             const current = phaseRef.current;
+            // Back at the hero, which has no name: drop the last section's name right away.
+            if (!label && current === "live") {
+              clearTimeout(liveTimer);
+              setPhase("resting");
+              continue;
+            }
             if (!label || (current !== "resting" && current !== "live")) {
               continue;
             }

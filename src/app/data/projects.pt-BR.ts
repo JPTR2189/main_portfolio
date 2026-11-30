@@ -76,7 +76,7 @@ export const projectsPtBR: Project[] = [
   {
     ...projectBases.shiro,
     tags: ["App iOS", "Jogo"],
-    subtitle: "Arcade Game",
+    subtitle: "Jogo Arcade",
     description:
       "Arcade clássico em que você assume o papel de um escalador em uma jornada vertical implacável.",
     detailedDescription:
@@ -108,9 +108,9 @@ export const projectsPtBR: Project[] = [
       "Uma mistura inusitada entre café, música e tecnologia. O jogo coloca você no papel de um barista que deve saciar o desejo insaciável dos programadores por café, ao mesmo tempo em que equilibra a bandeja com as xícaras que caem de um globo de dança tecnológico. Tudo isso deve ser feito em sintonia com passos de dança sincronizados a uma trilha sonora frenética e animada. Mantenha o ritmo, equilibre o café e curta a festa!",
     role: "Desenvolvedor iOS & Scrum Master",
     skills: [
-      "Design de UI/UX",
+      "Desenvolvimento de Jogos",
       "Arquitetura de Componentes",
-      "Design Systems",
+      "ECS (Entity Component System)",
       "Scrum",
       "Git",
     ],
