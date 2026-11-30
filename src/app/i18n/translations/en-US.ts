@@ -171,6 +171,8 @@ export const enUS: Translation = {
     catchBug: "Catch the bug",
     previousRecommendation: "Previous recommendation",
     nextRecommendation: "Next recommendation",
+    previousScreenshots: "Previous screenshots",
+    nextScreenshots: "Next screenshots",
     pauseRecommendations: "Pause recommendations",
     playRecommendations: "Resume recommendations",
     backToTop: "Back to top",

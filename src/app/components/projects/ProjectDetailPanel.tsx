@@ -1,6 +1,6 @@
-import { useState } from "react";
-import { motion } from "motion/react";
-import { ExternalLink } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 import type { Project } from "../../types";
 import { PREMIUM_EASE, STAGGER_DELAY } from "../../constants/animation";
 import { useLanguage } from "../../i18n/LanguageContext";
@@ -14,10 +14,10 @@ import { DemoPhone } from "./DemoPhone";
 import appStoreBadge from "@/assets/app_store_badge.png";
 import githubIcon from "@/assets/github.png";
 
-function SectionLabel({ children }: { children: string }) {
+function SectionLabel({ children, className = "mb-4" }: { children: string; className?: string }) {
   return (
     <h4
-      className="text-sm uppercase tracking-wider mb-4"
+      className={`text-sm uppercase tracking-wider ${className}`}
       style={{ fontWeight: 500, color: "#FFFFFF" }}
     >
       {children}
@@ -128,9 +128,63 @@ function ProjectLinkBadge({ project }: { project: Project }) {
  * Capped height and width keep each shot's ratio, so portrait and landscape share the row
  * with similar visual weight.
  * The strip bleeds into the panel padding so it scrolls edge to edge.
+ * It only scrolls when the shots don't fit: then arrows next to the label show there is more
+ * and step one shot at a time; otherwise the row stays still.
  */
 function ProjectScreenshots({ project }: { project: Project }) {
   const { t } = useLanguage();
+  const reduceMotion = useReducedMotion();
+  const stripRef = useRef<HTMLDivElement>(null);
+  const [scroll, setScroll] = useState({ overflows: false, atStart: true, atEnd: true });
+
+  useEffect(() => {
+    const strip = stripRef.current;
+    if (!strip) {
+      return;
+    }
+    const update = () => {
+      const max = strip.scrollWidth - strip.clientWidth;
+      // A row that only reaches into the panel's side padding still shows whole, so it stays still.
+      const slack = parseFloat(getComputedStyle(strip).paddingRight);
+      setScroll({ overflows: max > slack, atStart: strip.scrollLeft <= 1, atEnd: strip.scrollLeft >= max - 1 });
+    };
+    update();
+    // Shots load lazily and change the strip's width as they arrive.
+    const resizeObserver = new ResizeObserver(update);
+    resizeObserver.observe(strip);
+    Array.from(strip.children).forEach((child) => resizeObserver.observe(child));
+    strip.addEventListener("scroll", update, { passive: true });
+    return () => {
+      resizeObserver.disconnect();
+      strip.removeEventListener("scroll", update);
+    };
+  }, [project.id]);
+
+  /**
+   * Turns a page: next brings the first shot cut off on the right to the start; previous brings the
+   * shots hidden on the left back, ending with the one just before the first in view.
+   */
+  const page = (direction: 1 | -1) => {
+    const strip = stripRef.current;
+    if (!strip) {
+      return;
+    }
+    const inset = parseFloat(getComputedStyle(strip).paddingLeft);
+    const view = strip.clientWidth - inset * 2;
+    const shots = Array.from(strip.children as HTMLCollectionOf<HTMLElement>).map((item) => ({
+      start: item.offsetLeft - inset,
+      end: item.offsetLeft - inset + item.offsetWidth,
+    }));
+    const left = strip.scrollLeft;
+    let target: number | undefined;
+    if (direction === 1) {
+      target = shots.find((shot) => shot.end > left + view + 1)?.start;
+    } else {
+      const hidden = shots.filter((shot) => shot.start < left - 1).at(-1);
+      target = hidden && shots.find((shot) => shot.start >= hidden.end - view - 1)?.start;
+    }
+    strip.scrollTo({ left: target ?? (direction === 1 ? strip.scrollWidth : 0), behavior: reduceMotion ? "auto" : "smooth" });
+  };
 
   const screenshots = project.screenshots ?? [];
   if (screenshots.length === 0 && !project.demo) {
@@ -144,19 +198,64 @@ function ProjectScreenshots({ project }: { project: Project }) {
       transition={{ delay: 0.33, duration: 0.5, ease: PREMIUM_EASE }}
       className="mb-8"
     >
-      <SectionLabel>{t.projects.screenshots}</SectionLabel>
-      <div className="-mx-6 sm:-mx-10 lg:-mx-12 px-6 sm:px-10 lg:px-12 scroll-px-6 sm:scroll-px-10 lg:scroll-px-12 flex items-center gap-4 overflow-x-auto snap-x snap-mandatory pb-3">
-        <DemoPhone project={project} />
-        {screenshots.map((screenshot, index) => (
-          <img
-            key={screenshot}
-            src={screenshot}
-            alt={`${project.title} — ${t.projects.screenshots} ${index + 1}`}
-            loading="lazy"
-            decoding="async"
-            className="max-h-72 lg:max-h-[440px] max-w-[85vw] lg:max-w-[600px] w-auto h-auto shrink-0 snap-start rounded-2xl border border-[#262626]"
-          />
-        ))}
+      <div className="flex items-center justify-between gap-4 mb-4">
+        <SectionLabel className="mb-0">{t.projects.screenshots}</SectionLabel>
+        {/* Phones: the arrows sit by the title, out of the way of the finger swiping the shots. */}
+        {scroll.overflows && (
+          <div className="flex gap-2 lg:hidden">
+            {([-1, 1] as const).map((direction) => (
+              <button
+                key={direction}
+                type="button"
+                onClick={() => page(direction)}
+                disabled={direction === -1 ? scroll.atStart : scroll.atEnd}
+                aria-label={direction === -1 ? t.a11y.previousScreenshots : t.a11y.nextScreenshots}
+                className="flex p-3 sm:p-2 rounded-full border border-[#262626] text-[#A3A3A3] hover:text-[#F5F5F5] hover:border-[#404040] disabled:opacity-30 disabled:pointer-events-none transition-[color,border-color,opacity] duration-300"
+              >
+                {direction === -1 ? <ChevronLeft size={18} /> : <ChevronRight size={18} />}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+      <div className="relative">
+        <div
+          ref={stripRef}
+          className={`relative -mx-6 sm:-mx-10 lg:-mx-12 px-6 sm:px-10 lg:px-12 scroll-px-6 sm:scroll-px-10 lg:scroll-px-12 flex items-center gap-4 ${scroll.overflows ? "overflow-x-auto snap-x snap-mandatory pb-3" : "overflow-x-hidden"}`}
+        >
+          <DemoPhone project={project} />
+          {screenshots.map((screenshot, index) => (
+            <img
+              key={screenshot}
+              src={screenshot}
+              alt={`${project.title} — ${t.projects.screenshots} ${index + 1}`}
+              loading="lazy"
+              decoding="async"
+              className="max-h-72 lg:max-h-[440px] max-w-[85vw] lg:max-w-[600px] w-auto h-auto shrink-0 snap-start rounded-2xl border border-[#262626]"
+            />
+          ))}
+        </div>
+      {/* Desktop: the arrows sit on the strip's edges, over a fade that shows more shots lie that way. */}
+      {scroll.overflows &&
+        ([-1, 1] as const).map((direction) => {
+          const hidden = direction === -1 ? scroll.atStart : scroll.atEnd;
+          return (
+            <div
+              key={direction}
+              className={`hidden lg:flex absolute inset-y-0 pb-3 w-24 items-center pointer-events-none transition-opacity duration-300 ${direction === -1 ? "-left-12 justify-start pl-6 bg-gradient-to-r" : "-right-12 justify-end pr-6 bg-gradient-to-l"} from-[#111111] via-[#111111]/70 to-transparent ${hidden ? "opacity-0" : "opacity-100"}`}
+            >
+              <button
+                type="button"
+                onClick={() => page(direction)}
+                disabled={hidden}
+                aria-label={direction === -1 ? t.a11y.previousScreenshots : t.a11y.nextScreenshots}
+                className="pointer-events-auto flex items-center justify-center w-11 h-11 rounded-full bg-[#171717]/90 backdrop-blur border border-[#404040] text-[#E5E5E5] shadow-lg shadow-black/40 hover:text-[#FACC15] hover:border-[#FACC15] active:scale-95 disabled:pointer-events-none transition-[color,border-color,transform] duration-300"
+              >
+                {direction === -1 ? <ChevronLeft size={20} /> : <ChevronRight size={20} />}
+              </button>
+            </div>
+          );
+        })}
       </div>
     </motion.div>
   );

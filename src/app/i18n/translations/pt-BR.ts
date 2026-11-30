@@ -169,6 +169,8 @@ export const ptBR = {
     catchBug: "Pegar o bug",
     previousRecommendation: "Recomendação anterior",
     nextRecommendation: "Próxima recomendação",
+    previousScreenshots: "Imagens anteriores",
+    nextScreenshots: "Próximas imagens",
     pauseRecommendations: "Pausar recomendações",
     playRecommendations: "Retomar recomendações",
     backToTop: "Voltar ao topo",
