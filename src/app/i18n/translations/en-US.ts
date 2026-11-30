@@ -71,13 +71,25 @@ export const enUS: Translation = {
           "Data Analysis",
         ],
       },
+      ai: {
+        title: "AI Development",
+        skills: [
+          "SDD",
+          "MCP",
+          "Agent Skills",
+          "Agentic Workflows",
+          "Claude Code",
+          "Codex",
+          "Antigravity",
+        ],
+      },
       languages: {
         title: "Languages",
         skills: ["Swift", "Python", "Java", "JavaScript", "SQL", "Flutter"],
       },
       tools: {
         title: "Tools & Processes",
-        skills: ["Git", "Scrum", "Linux", "AI-Assisted Development"],
+        skills: ["Git", "Scrum", "Linux"],
       },
       soft: {
         title: "Soft Skills",

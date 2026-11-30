@@ -69,13 +69,25 @@ export const ptBR = {
           "Análise de Dados",
         ],
       },
+      ai: {
+        title: "Desenvolvimento com IA",
+        skills: [
+          "SDD",
+          "MCP",
+          "Agent Skills",
+          "Agentic Workflows",
+          "Claude Code",
+          "Codex",
+          "Antigravity",
+        ],
+      },
       languages: {
         title: "Linguagens",
         skills: ["Swift", "Python", "Java", "JavaScript", "SQL", "Flutter"],
       },
       tools: {
         title: "Ferramentas e Processos",
-        skills: ["Git", "Scrum", "Linux", "Desenvolvimento com IA"],
+        skills: ["Git", "Scrum", "Linux"],
       },
       soft: {
         title: "Comportamentais",
