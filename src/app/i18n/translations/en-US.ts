@@ -98,6 +98,18 @@ export const enUS: Translation = {
     viewOnLinkedIn: "View on LinkedIn",
     items: [
       {
+        name: "Jeison Fappi",
+        initials: "JF",
+        headline: "Back-end Developer | Java and Spring Boot",
+        relation: "Jean's teacher · Nov 2026",
+        linkedin: "https://www.linkedin.com/in/jeison-fappi/",
+        paragraphs: [
+          "I had the privilege of mentoring Jean at Geração Caldeira, in the AI and Data track, and from the start he stood out among his peers. Always curious, he liked to ask questions, explore possibilities, and look for solutions to the challenges we set, often surprising me with the quality and creativity of his work.",
+          "Beyond the technical side, Jean also stands out for his excellent soft skills, such as communication, teamwork, and collaboration, qualities that make all the difference.",
+          "I am sure Jean has a bright future ahead and will go far. It was great to follow and be part of this journey.",
+        ],
+      },
+      {
         name: "Igor Vicente",
         initials: "IV",
         headline: "iOS Developer and Mentor at Apple Developer Academy | PUCRS",

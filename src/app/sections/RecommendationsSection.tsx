@@ -4,6 +4,7 @@ import { ArrowUpRight, ChevronLeft, ChevronRight, Linkedin, Pause, Play } from "
 import { PREMIUM_EASE } from "../constants/animation";
 import { useLanguage } from "../i18n/LanguageContext";
 import type { Translation } from "../i18n/translations/pt-BR";
+import jeisonPhoto from "@/assets/recommendation-jeison.webp";
 import igorPhoto from "@/assets/recommendation-igor.webp";
 import diegoPhoto from "@/assets/recommendation-diego.webp";
 import allanPhoto from "@/assets/recommendation-allan.webp";
@@ -12,6 +13,7 @@ type Recommendation = Translation["recommendations"]["items"][number];
 
 /** Profile photos from LinkedIn, by name; anyone without one gets their initials. */
 const PHOTOS: Record<string, string> = {
+  "Jeison Fappi": jeisonPhoto,
   "Igor Vicente": igorPhoto,
   "Diego Breidenbach Skieresz": diegoPhoto,
   "Allan Pierre Rodrigues": allanPhoto,

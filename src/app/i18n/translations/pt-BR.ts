@@ -96,6 +96,18 @@ export const ptBR = {
     viewOnLinkedIn: "Ver no LinkedIn",
     items: [
       {
+        name: "Jeison Fappi",
+        initials: "JF",
+        headline: "Desenvolvedor Back-end | Java e Spring Boot",
+        relation: "Professor do Jean · nov. 2026",
+        linkedin: "https://www.linkedin.com/in/jeison-fappi/",
+        paragraphs: [
+          "Tive o privilégio de mentorar o Jean no Geração Caldeira, na trilha de IA e Dados, e desde o início ele se destacou entre os colegas. Sempre curioso, gostava de questionar, explorar possibilidades e buscar soluções para os desafios propostos, muitas vezes me surpreendendo com a qualidade e criatividade de suas entregas.",
+          "Além da parte técnica, o Jean também se destaca pelas excelentes soft skills, como comunicação, trabalho em equipe e colaboração, características que fazem toda a diferença.",
+          "Tenho certeza de que o Jean tem um futuro brilhante pela frente e vai longe. Foi muito bom acompanhar e fazer parte dessa jornada.",
+        ],
+      },
+      {
         name: "Igor Vicente",
         initials: "IV",
         headline: "Desenvolvedor iOS e Mentor na Apple Developer Academy | PUCRS",
