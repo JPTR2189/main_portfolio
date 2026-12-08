@@ -261,6 +261,37 @@ function ProjectScreenshots({ project }: { project: Project }) {
   );
 }
 
+/** The project's app icon beside its title; two-app projects show both, overlapped as on the card. */
+function ProjectLogo({ project }: { project: Project }) {
+  const iconClass = "rounded-[22%] shadow-[0_6px_18px_rgba(0,0,0,0.45)]";
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.85 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ delay: 0.12, duration: 0.5, ease: PREMIUM_EASE }}
+      className="relative shrink-0 w-14 h-14 sm:w-[72px] sm:h-[72px]"
+      aria-hidden
+    >
+      {project.secondary ? (
+        <>
+          <img
+            src={project.secondary.icon}
+            alt=""
+            className={`absolute right-0 top-0 w-[78%] h-[78%] rotate-[8deg] ${iconClass}`}
+          />
+          <img
+            src={project.icon}
+            alt=""
+            className={`absolute left-0 bottom-0 w-[78%] h-[78%] -rotate-6 ${iconClass}`}
+          />
+        </>
+      ) : (
+        <img src={project.icon} alt="" className={`w-full h-full object-cover ${iconClass}`} />
+      )}
+    </motion.div>
+  );
+}
+
 /** Expanded details (description, roles, stack, skills and team) of the active project. */
 export function ProjectDetailPanel({ project }: { project: Project }) {
   const { t } = useLanguage();
@@ -325,31 +356,37 @@ export function ProjectDetailPanel({ project }: { project: Project }) {
             </div>
             <span className="text-sm text-[#737373]">{project.date}</span>
           </motion.div>
-          <motion.h3
-            initial={{ opacity: 0, x: -15 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.15, duration: 0.5, ease: PREMIUM_EASE }}
-            className="text-4xl lg:text-5xl tracking-tight text-[#F5F5F5] mb-2 transition-colors duration-300"
-            style={{ fontWeight: 600 }}
-            onMouseEnter={(event) => {
-              event.currentTarget.style.color = project.accentColor;
-              setTitleHovered(true);
-            }}
-            onMouseLeave={(event) => {
-              event.currentTarget.style.color = "#F5F5F5";
-              setTitleHovered(false);
-            }}
-          >
-            <ProjectTitle project={project} highlighted={titleHovered} />
-          </motion.h3>
-          <motion.p
-            initial={{ opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.2, duration: 0.4, ease: PREMIUM_EASE }}
-            className="text-lg text-[#737373] mb-6"
-          >
-            {project.subtitle}
-          </motion.p>
+          {/* The logo ties the details to the card above */}
+          <div className="flex items-center gap-4 sm:gap-5 mb-6">
+            <ProjectLogo project={project} />
+            <div className="min-w-0">
+              <motion.h3
+                initial={{ opacity: 0, x: -15 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.15, duration: 0.5, ease: PREMIUM_EASE }}
+                className="text-4xl lg:text-5xl tracking-tight text-[#F5F5F5] mb-2 transition-colors duration-300"
+                style={{ fontWeight: 600 }}
+                onMouseEnter={(event) => {
+                  event.currentTarget.style.color = project.accentColor;
+                  setTitleHovered(true);
+                }}
+                onMouseLeave={(event) => {
+                  event.currentTarget.style.color = "#F5F5F5";
+                  setTitleHovered(false);
+                }}
+              >
+                <ProjectTitle project={project} highlighted={titleHovered} />
+              </motion.h3>
+              <motion.p
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.2, duration: 0.4, ease: PREMIUM_EASE }}
+                className="text-lg text-[#737373]"
+              >
+                {project.subtitle}
+              </motion.p>
+            </div>
+          </div>
         </div>
       </div>
 

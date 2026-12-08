@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type TouchEvent } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Project } from "../../types";
 import { PREMIUM_EASE } from "../../constants/animation";
 import { useLanguage } from "../../i18n/LanguageContext";
@@ -127,38 +128,61 @@ export function ProjectCarousel({ projects }: { projects: Project[] }) {
           })}
         </div>
 
-        {/* Carousel Indicators. Each button pads its dot into a 44px-tall touch area;
-            the padding replaces the 8px gap and 32px top margin the dots had. */}
-        <div className="flex items-center justify-center mt-[14px] -mb-[18px]">
-          {projects.map((project, index) => (
-            <motion.button
-              key={project.id}
-              onClick={() => goToProject(index)}
-              className="px-1 py-[18px]"
-              initial={false}
-              whileHover="hover"
-              aria-label={`${t.a11y.goToProject} ${index + 1}`}
-            >
-              <motion.span
-                className="block rounded-full"
-                initial={false}
-                animate={{
-                  width: index === activeIndex ? 32 : 8,
-                  height: 8,
-                  backgroundColor:
-                    index === activeIndex ? project.accentColor : "#262626",
-                }}
-                variants={{
-                  hover: {
-                    backgroundColor:
-                      index === activeIndex ? project.accentColor : "#525252",
-                    scale: 1.1,
-                  },
-                }}
-                transition={{ duration: 0.3, ease: PREMIUM_EASE }}
-              />
-            </motion.button>
-          ))}
+        {/* Carousel controls: arrows around the dots and the count. Each dot is padded into a
+            24×44px touch area; the padding stands in for the gap above the dots. */}
+        <div className="flex items-center justify-center gap-2 sm:gap-3 mt-4">
+          <button
+            type="button"
+            onClick={goToPrevious}
+            aria-label={t.a11y.previousProject}
+            className="flex items-center justify-center shrink-0 w-11 h-11 rounded-full border border-[#404040] text-[#F5F5F5] hover:border-[#FACC15] hover:text-[#FACC15] transition-colors duration-300"
+          >
+            <ChevronLeft size={20} />
+          </button>
+          <div className="flex flex-col sm:flex-row items-center sm:gap-3">
+            <div className="flex items-center justify-center">
+              {projects.map((project, index) => (
+                <motion.button
+                  key={project.id}
+                  onClick={() => goToProject(index)}
+                  className="px-2 py-[18px]"
+                  initial={false}
+                  whileHover="hover"
+                  aria-label={`${t.a11y.goToProject} ${index + 1}`}
+                >
+                  <motion.span
+                    className="block rounded-full"
+                    initial={false}
+                    animate={{
+                      width: index === activeIndex ? 32 : 8,
+                      height: 8,
+                      backgroundColor:
+                        index === activeIndex ? project.accentColor : "#262626",
+                    }}
+                    variants={{
+                      hover: {
+                        backgroundColor:
+                          index === activeIndex ? project.accentColor : "#525252",
+                        scale: 1.1,
+                      },
+                    }}
+                    transition={{ duration: 0.3, ease: PREMIUM_EASE }}
+                  />
+                </motion.button>
+              ))}
+            </div>
+            <span className="-mt-3 sm:mt-0 text-sm text-[#A3A3A3] tabular-nums">
+              {activeIndex + 1} {t.projects.counterOf} {projects.length}
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={goToNext}
+            aria-label={t.a11y.nextProject}
+            className="flex items-center justify-center shrink-0 w-11 h-11 rounded-full border border-[#404040] text-[#F5F5F5] hover:border-[#FACC15] hover:text-[#FACC15] transition-colors duration-300"
+          >
+            <ChevronRight size={20} />
+          </button>
         </div>
       </div>
 
