@@ -1,12 +1,9 @@
 import { Fragment, useState } from "react";
-import { AnimatePresence } from "motion/react";
-import type { Project } from "./types";
 import { LanguageProvider } from "./i18n/LanguageContext";
 import { BackgroundGrid } from "./components/layout/BackgroundGrid";
 import { Header } from "./components/layout/Header";
 import { LumiAssistant, shouldPlayAssistantIntro } from "./components/assistant/LumiAssistant";
 import { Footer } from "./components/layout/Footer";
-import { ProjectModal } from "./components/projects/ProjectModal";
 import { HeroSection } from "./sections/HeroSection";
 import { ProjectsSection } from "./sections/ProjectsSection";
 import { AboutSection } from "./sections/AboutSection";
@@ -15,7 +12,6 @@ import { RecommendationsSection } from "./sections/RecommendationsSection";
 import { ContactSection } from "./sections/ContactSection";
 
 function PortfolioPage() {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [playIntro] = useState(shouldPlayAssistantIntro);
   // Visitors who prefer reduced motion get the page without the island.
   const [showIsland] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -47,14 +43,6 @@ function PortfolioPage() {
         )}
       </Fragment>
 
-      <AnimatePresence>
-        {selectedProject && (
-          <ProjectModal
-            project={selectedProject}
-            onClose={() => setSelectedProject(null)}
-          />
-        )}
-      </AnimatePresence>
     </div>
   );
 }

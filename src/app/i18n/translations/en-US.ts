@@ -37,6 +37,7 @@ export const enUS: Translation = {
     title: "Featured Projects",
     viewDetails: "View details",
     closeModal: "Close",
+    moreProjects: "More projects",
     myRole: "My Role",
     team: "Team",
     technologies: "Tech Stack",

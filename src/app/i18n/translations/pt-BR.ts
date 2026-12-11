@@ -35,6 +35,7 @@ export const ptBR = {
     title: "Projetos",
     viewDetails: "Ver detalhes",
     closeModal: "Fechar",
+    moreProjects: "Outros projetos",
     myRole: "Meu Papel",
     team: "Equipe",
     technologies: "Stack Tecnológica",

@@ -262,14 +262,14 @@ function ProjectScreenshots({ project }: { project: Project }) {
 }
 
 /** The project's app icon beside its title; two-app projects show both, overlapped as on the card. */
-function ProjectLogo({ project }: { project: Project }) {
+export function ProjectLogo({ project, className = "w-14 h-14 sm:w-[72px] sm:h-[72px]" }: { project: Project; className?: string }) {
   const iconClass = "rounded-[22%] shadow-[0_6px_18px_rgba(0,0,0,0.45)]";
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.85 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.12, duration: 0.5, ease: PREMIUM_EASE }}
-      className="relative shrink-0 w-14 h-14 sm:w-[72px] sm:h-[72px]"
+      className={`relative shrink-0 ${className}`}
       aria-hidden
     >
       {project.secondary ? (

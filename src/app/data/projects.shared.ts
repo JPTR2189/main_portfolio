@@ -46,6 +46,7 @@ function screenshotsOf(projectId: string): string[] {
 export const projectBases = {
   freelaOnTap: {
     id: "freela-ontap",
+    featured: 1,
     title: "Freela onTap",
     date: "2026",
     technologies: [
@@ -110,6 +111,7 @@ export const projectBases = {
   },
   shiro: {
     id: "shiro",
+    featured: 3,
     title: "Shiro.",
     date: "2025",
     technologies: ["SwiftUI", "SpriteKit", "GameplayKit"],
@@ -167,6 +169,7 @@ export const projectBases = {
   },
   concursAi: {
     id: "concursai",
+    featured: 2,
     title: "ConcursAI",
     date: "2025",
     technologies: ["UIKit", "CoreData"],

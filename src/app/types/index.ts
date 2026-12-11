@@ -37,6 +37,8 @@ export interface Project {
   };
   icon: string;
   accentColor: string;
+  /** Place in the carousel, from 1; projects without it are listed below and open in a window. */
+  featured?: number;
   /** Keeps the project's data but leaves it out of the portfolio. */
   hidden?: boolean;
   /**

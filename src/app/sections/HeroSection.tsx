@@ -118,15 +118,11 @@ export function HeroSection() {
                   alt="Jean Pierre"
                   // First image on screen, so the browser fetches it ahead of the others.
                   fetchpriority="high"
-                  className="w-full h-full object-cover object-center"
+                  // Zoomed in on the face: scale-[…] is the zoom, origin-[x_y] the point it zooms toward.
+                  className="w-full h-full object-cover object-center scale-[1.3] origin-[50%_50%]"
                 />
                 {/* Light dark overlay */}
-                <div className="absolute inset-0 bg-black/20" />
-                {/* Yellow accent corner */}
-                <div
-                  className="absolute top-0 right-0 w-32 h-32 bg-[#FACC15]"
-                  style={{ clipPath: "polygon(100% 0, 100% 100%, 0 0)" }}
-                />
+                {/* <div className="absolute inset-0 bg-black/20" /> */}
               </div>
 
               {/* Decorative line extending from image */}
